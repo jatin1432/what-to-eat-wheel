@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Should I Eat? Decision Wheel – free spin wheel</title>
+<meta name="description" content="Can&#x27;t decide on dinner? Add your options, spin once, and go with the wheel. Edit the list to match what&#x27;s near you.">
+<style>
+:root{--c1:#ea580c;--c2:#7c2d12;--soft:#fff7ed;--ink:#111827;--muted:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft);line-height:1.55}
+header{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-align:center;padding:32px 18px 26px}
+header h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,40px)}header p{margin:0 auto;max-width:620px;opacity:.93}
+main{max-width:960px;margin:0 auto;padding:24px 18px 10px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.wheel{position:relative;width:min(100%,380px);aspect-ratio:1;margin:0 auto}canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid var(--ink);z-index:2}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;cursor:pointer;border-radius:999px}#spin{background:var(--c1);color:#fff;border:0;padding:12px 38px;font-weight:800;font-size:1.05rem}
+#spin:disabled{opacity:.7;cursor:default}.sound,.ghost{background:#fff;border:1px solid var(--line);padding:9px 16px}.sound:hover,.ghost:hover{border-color:var(--c1);color:var(--c1)}
+.result{text-align:center;background:var(--soft);border-radius:12px;padding:10px;margin-top:14px;min-height:62px}.result small{display:block;color:var(--muted)}.result strong{font-size:24px;color:var(--c2)}
+label.t{font-weight:700;display:block;margin-bottom:6px}textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.range{display:flex;gap:12px;margin-bottom:10px}.range input{width:90px;padding:6px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.teams h3{margin:0 0 4px;font-size:1rem;color:var(--c2)}.teams ol{margin:0;padding-left:20px}
+section.more{max-width:960px;margin:0 auto;padding:6px 18px 24px}section.more .card{display:grid;gap:6px}
+.cta{display:inline-block;margin-top:6px;padding:11px 24px;border-radius:999px;background:var(--c1);color:#fff;font-weight:800;text-decoration:none;justify-self:start}.cta:hover{background:var(--c2)}
+a{color:var(--c2)}footer{text-align:center;color:var(--muted);font-size:14px;padding:18px;border-top:1px solid var(--line);background:#fff}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+</style>
+</head>
+<body>
+<header><h1>What Should I Eat? 🍕</h1><p>Can&#x27;t decide on dinner? Add your options, spin once, and go with the wheel. Edit the list to match what&#x27;s near you.</p></header>
+<main>
+ <div class="card">
+  <div class="wheel"><div class="pointer" aria-hidden="true"></div><canvas id="wheel" width="760" height="760" aria-label="Spin wheel"></canvas></div>
+  <div class="controls"><button id="spin" type="button">SPIN</button><button id="sound" class="sound" type="button" aria-pressed="true">🔊 Sound on</button></div>
+  <div class="result" role="status" aria-live="polite"><small id="label">Press SPIN</small><strong id="winner"></strong></div>
+  
+ </div>
+ <div class="card">
+  
+  <div><label class="t" for="entries">Entries, one per line</label><textarea id="entries" spellcheck="false">Pizza
+Biryani
+Sushi
+Tacos
+Burgers
+Pasta
+Momos
+Salad</textarea></div>
+  <div class="row"><label><input type="checkbox" id="remove"> Remove after pick</label></div>
+  <div class="row"><button id="shuffle" class="ghost" type="button">Shuffle</button><button id="reset" class="ghost" type="button">Reset</button></div>
+  <h2 style="font-size:1.05rem;margin:18px 0 4px">Tips</h2><ul style="margin:0;padding-left:20px"><li>Remove anything nobody wants before you spin – then no complaining.</li><li>Spin twice for “main + dessert”.</li><li>Works for movie night, weekend plans and any group decision too.</li></ul>
+ </div>
+</main>
+<section class="more"><div class="card">
+ <p style="margin:0">Need a wheel for bigger decisions, with saving and sharing? Try the full <a href="https://wheelofspins.com/decision-wheel/">Decision Wheel</a> or the <a href="https://wheelofspins.com/wheels/decision/">more decision wheels</a> on WheelOfSpins.</p>
+ <p style="margin:0" class="small">Every spin uses <code>crypto.getRandomValues</code>, and the result is chosen before the wheel moves.</p>
+ <a class="cta" href="https://wheelofspins.com/">View main site →</a>
+</div></section>
+<footer>Free tool by <a href="https://wheelofspins.com/">WheelOfSpins</a> · Developed by <a href="https://www.mondaybluesmedia.com/">Monday Blues Media</a></footer>
+<script>
+window.DEFAULTS=["Pizza", "Biryani", "Sushi", "Tacos", "Burgers", "Pasta", "Momos", "Salad"];
+
+const COLORS=["#7c3aed","#f59e0b","#10b981","#ef4444","#3b82f6","#ec4899","#14b8a6","#f97316","#8b5cf6","#84cc16"];
+const $=id=>document.getElementById(id);
+const canvas=$("wheel"),ctx=canvas.getContext("2d"),spinBtn=$("spin"),ta=$("entries"),winnerEl=$("winner"),labelEl=$("label"),rm=$("remove"),soundBtn=$("sound");
+let rotation=0,spinning=false;
+function fairIndex(n){const b=new Uint32Array(1),lim=Math.floor(0x100000000/n)*n;do{crypto.getRandomValues(b)}while(b[0]>=lim);return b[0]%n}
+function list(){return ta.value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,100)}
+function draw(){const L=list(),S=canvas.width,r=S/2;ctx.clearRect(0,0,S,S);
+ if(!L.length){ctx.fillStyle="#e5e7eb";ctx.beginPath();ctx.arc(r,r,r-8,0,7);ctx.fill();return}
+ const a=Math.PI*2/L.length;L.forEach((t,i)=>{const s=rotation+i*a;ctx.beginPath();ctx.moveTo(r,r);ctx.arc(r,r,r-8,s,s+a);ctx.closePath();
+ ctx.fillStyle=(i===L.length-1&&i>0&&i%COLORS.length===0)?COLORS[1]:COLORS[i%COLORS.length];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.stroke();
+ ctx.save();ctx.translate(r,r);ctx.rotate(s+a/2);ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#fff";
+ ctx.font=`700 ${Math.max(16,Math.min(38,330/Math.max(L.length,6)+12))}px system-ui,sans-serif`;let x=t;while(ctx.measureText(x).width>r-95&&x.length>2)x=x.slice(0,-2)+"…";ctx.fillText(x,r-28,0);ctx.restore()});
+ ctx.beginPath();ctx.arc(r,r,r-5,0,Math.PI*2);ctx.strokeStyle="#111827";ctx.lineWidth=8;ctx.stroke()}
+let audio=null,soundOn=true;try{soundOn=localStorage.getItem("mw-sound")!=="off"}catch(e){}
+function ac(){if(!audio){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;audio=new A}if(audio.state==="suspended")audio.resume();return audio}
+function tone(f,st,d,type="sine",v=.2){const a=ac();if(!a||!soundOn)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime+st);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+st+d);o.connect(g).connect(a.destination);o.start(a.currentTime+st);o.stop(a.currentTime+st+d+.02)}
+const tick=()=>tone(1400,0,.035,"square",.06),win=()=>[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.11,.35,"triangle",.22));
+function sb(){soundBtn.textContent=soundOn?"🔊 Sound on":"🔇 Sound off";soundBtn.setAttribute("aria-pressed",String(soundOn))}
+soundBtn.onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("mw-sound",soundOn?"on":"off")}catch(e){}sb()};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(){if(reduce)return;const c=document.createElement("canvas");c.className="confetti";c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;document.body.appendChild(c);const g=c.getContext("2d");g.scale(devicePixelRatio,devicePixelRatio);
+ const P=Array.from({length:160},()=>({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*14-6,w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*3,vr:(Math.random()-.5)*.3,c:COLORS[Math.floor(Math.random()*COLORS.length)]}));
+ const t0=performance.now();(function f(n){const t=n-t0;g.clearRect(0,0,innerWidth,innerHeight);g.globalAlpha=t>2200?Math.max(0,1-(t-2200)/800):1;
+ P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2))+2);g.restore()});
+ if(t<3000)requestAnimationFrame(f);else c.remove()})(t0)}
+function spin(){const L=list();if(spinning||L.length<2){if(L.length===1){labelEl.textContent="Only one entry left";winnerEl.textContent=L[0]}return}
+ spinning=true;spinBtn.disabled=true;winnerEl.textContent="";labelEl.textContent="Spinning…";ac();
+ const n=L.length,a=Math.PI*2/n,w=fairIndex(n),full=Math.PI*2,jit=(fairIndex(1000)/1000-.5)*a*.7;
+ let end=-Math.PI/2-(w+.5)*a+jit;end+=Math.ceil((rotation+full*5-end)/full)*full;
+ const st=rotation,t0=performance.now(),ms=4200;let last=Math.floor(((-st%full)+full)%full/a);
+ (function fr(now){const t=Math.min(1,(now-t0)/ms);rotation=st+(end-st)*(1-Math.pow(1-t,3));draw();
+ const seg=Math.floor((((-Math.PI/2-rotation)%full)+full)%full/a);if(seg!==last){tick();last=seg}
+ if(t<1)return requestAnimationFrame(fr);rotation=end%full;spinning=false;spinBtn.disabled=false;
+ labelEl.textContent=window.RESULT_LABEL||"The wheel picked";winnerEl.textContent=L[w];win();confetti();
+ if(window.onWinner)window.onWinner(L[w]);
+ if(rm.checked){L.splice(w,1);ta.value=L.join("\n");draw()}})(t0)}
+spinBtn.onclick=spin;canvas.onclick=spin;ta.oninput=draw;
+$("shuffle").onclick=()=>{const L=list();for(let i=L.length-1;i>0;i--){const j=fairIndex(i+1);[L[i],L[j]]=[L[j],L[i]]}ta.value=L.join("\n");draw()};
+$("reset").onclick=()=>{ta.value=window.DEFAULTS.join("\n");if(window.onReset)window.onReset();draw()};
+sb();draw();
+
+
+</script>
+</body>
+</html>
